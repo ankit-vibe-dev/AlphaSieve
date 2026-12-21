@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/WebAssembly-ONNX_Runtime-654FF0?style=flat-square&logo=webassembly&logoColor=white" alt="WebAssembly" />
   <img src="https://img.shields.io/badge/100%25_Client--Side-0_KB_Uploaded-10B981?style=flat-square" alt="100% Client-Side" />
   <img src="https://img.shields.io/badge/Hosting-Static_Only_(No_PWA)-4F46E5?style=flat-square" alt="Static Hosting Ready" />
-  <img src="https://img.shields.io/badge/License-MIT-slate?style=flat-square" alt="MIT License" />
+  <img src="https://img.shields.io/badge/License-AGPL--3.0-slate?style=flat-square" alt="AGPL-3.0 License" />
 </p>
 
 </div>
@@ -183,6 +183,22 @@ AlphaSieve was architected, implemented, verified, and refined across **8 discip
 6. **Phase 6 — Background Studio, Transforms, Effects & Presets:** Unified WYSIWYG canvas compositor with 5 backdrop modes, Auto-Trim, Drag-to-Move, Rotate/Flip, Drop Shadow, gap-free Sticker Outline, subject-only lighting sliders, and 5 One-Click Studio Presets.
 7. **Phase 7 — Multi-Format Export Suite & Batch ZIP Mode:** Client-side `jszip` batch queue, 6 export formats (including a pure-JS 24/32-bit BMP encoder and dynamic AVIF-to-WebP fallback), 5 quality tiers, resolution resizer with aspect lock, live byte-size preview, `Cutout (No BG)`, Clipboard Copy, and B&W Alpha Mask export — plus a module-level progress-forwarding fix for `@imgly`'s memoized `init()` callback.
 8. **Phase 8 — Final Polish, Accessibility, Static Audit & Documentation:** Keyboard Shortcuts modal (`?`), Batch ZIP toast feedback, full `URL.createObjectURL` leak audit, multi-viewport (`375px` / `768px` / `1440px`) responsive verification, static constraint audit, and this portfolio-ready `README.md`.
+
+---
+
+## License & Third-Party Notices
+
+Copyright (C) 2026 **Ankit Sadhukhan** (`ankit-vibe-dev`).
+
+AlphaSieve is distributed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** — see the full text in [LICENSE](./LICENSE). This license matches and preserves compatibility with `@imgly/background-removal` (AGPL-3.0).
+
+Key open-source dependencies used by AlphaSieve:
+- [`@imgly/background-removal`](https://github.com/imgly/background-removal-js) — **AGPL-3.0**
+- `onnxruntime-web` — **MIT**
+- `jszip` — **MIT OR GPL-3.0-or-later**
+- `react`, `react-dom`, `react-router-dom`, `tailwindcss`, `vite` — **MIT**
+- `lucide-react` — **ISC**
+- `@fontsource-variable/inter`, `@fontsource-variable/jetbrains-mono` — **OFL-1.1**
 
 ---
 
