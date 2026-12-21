@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-zinc-950 dark:text-zinc-100;
+  }
+}
+
+/* Transparency checkerboard utilities for Studio & Hero Preview */
+.bg-checkerboard {
+  --checker-a: #ffffff;
+  --checker-b: #e2e8f0;
+  background-color: var(--checker-a);
+  background-image:
+    linear-gradient(45deg, var(--checker-b) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-b) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-b) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.dark .bg-checkerboard {
+  --checker-a: #18181b;
+  --checker-b: #27272a;
+}
+
+.bg-checkerboard-sm {
+  --checker-a: #ffffff;
+  --checker-b: #e2e8f0;
+  background-color: var(--checker-a);
+  background-image:
+    linear-gradient(45deg, var(--checker-b) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-b) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-b) 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+
+.dark .bg-checkerboard-sm {
+  --checker-a: #18181b;
+  --checker-b: #27272a;
+}
+
+/* Subtle architectural studio dot grid */
+.bg-studio-dots {
+  background-image: radial-gradient(circle, rgba(100, 116, 139, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-studio-dots {
+  background-image: radial-gradient(circle, rgba(161, 161, 170, 0.12) 1px, transparent 1px);
+}
+
+/* Preloader SVG reveal keyframes */
+@keyframes as-cell-reveal {
+  0% {
+    opacity: 0.1;
+    transform: scale(0.72);
+  }
+  55% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+}
+
+@keyframes as-prism-draw {
+  0% {
+    stroke-dashoffset: 160;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes as-core-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.as-animate-cell {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: as-cell-reveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.as-animate-prism {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: as-prism-draw 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.as-animate-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: as-core-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-animate-cell,
+  .as-animate-prism,
+  .as-animate-core {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+}
